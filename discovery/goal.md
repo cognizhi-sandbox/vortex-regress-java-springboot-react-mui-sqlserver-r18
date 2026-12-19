@@ -1,0 +1,9 @@
+# Goal
+
+**Time entries**, built as exactly two features after the site shell, in this order. Keep each feature whole: do not split either one into smaller features.
+
+People sign in with the project's identity provider. There are two roles, **Admin** and **Reader**. A Reader works with their own entries only. An Admin also reviews everyone's entries.
+
+**1. Record a time entry.** A signed-in user records the hours they worked on a date, with a short note. The form's fields are labelled **Date**, **Hours** and **Note**, and it is sent with a **Save** button. The form checks its fields in the browser before it sends them: hours must be more than 0 and at most 24, and the date cannot be in the future; the server checks the same rules. The database tidies the note as it is stored (spaces trimmed at both ends, runs of spaces made one), so every way of saving an entry stores it the same way. When an entry is saved, the application tells the outside Notification service through its published contract. Saving an entry answers within one second. The application reports its health, counts the entries it has saved as a metric that Prometheus can read, and writes a log line for each save.
+
+**2. Review entries.** The user sees their own entries, newest first, in a table they can sort, and a chart of total hours per day; an Admin can switch the table to everyone's entries with a control labelled **Everyone's entries**, and a Reader is not offered it. The total hours per day come from a database view, not from the page. The chart marks the public holidays of the user's country, read from the outside Holidays service through its published contract. An Admin can lock a week: from then on no entry dated in that week can be added or changed. The lock is done by a stored procedure in the database, which the application calls.
