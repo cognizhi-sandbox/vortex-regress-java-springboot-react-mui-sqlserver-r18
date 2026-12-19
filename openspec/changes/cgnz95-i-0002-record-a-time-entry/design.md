@@ -8,8 +8,10 @@
 
 ## Data
 
-- `time_entry` (id, user_id, entry_date, hours, note, created_at) and `week_lock` (week_start, locked_by, locked_at), as JPA entities; `schema.sql` regenerated.
-- Note tidying is in the database: an `INSTEAD OF`/`AFTER` insert and update trigger in `db/objects.sql` trims both ends and collapses space runs, so every save path stores the same value.
+- `time_entry` (id, user_id, entry_date, hours, note, created_at), `week_lock` (week_start, locked_by, locked_at) and `audit_record` (id, actor, action, entity, entity_id, occurred_at), as JPA entities; `schema.sql` regenerated. `audit_record` is append-only: the application account has insert and select rights on it, no update or delete.
+- Audit: `TimeEntryService` writes one `audit_record` in the same transaction as every create and update of a `time_entry` (and every `week_lock` change), so a change and its record commit or roll back together.
+- Note tidying is a business rule and lives in the service layer: `TimeEntryService` (through a plain Java helper with no Spring in it) trims both ends of the note and collapses runs of spaces before saving, so every save path stores the same value. It is covered by a JUnit unit test that needs no server or database. The controller holds no tidying logic. A trigger in `db/objects.sql` that applies the same trim and collapse on insert and update stays only as a second line of defence for writes that bypass the service; it is not where the rule is defined.
+- Time limits on the SQL Server connection, set in one place for every query of the application, read from the environment and not built into the artefact: HikariCP `connectionTimeout` 5 s (`SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT`), and on the datasource URL the SQL Server JDBC properties `loginTimeout=5` (connect) and `queryTimeout=8` (each statement), so the driver limits every statement, whichever code issues it. The JPA hint `jakarta.persistence.query.timeout` (8 s) may be added on top, never instead. All values are under the 10 s maximum.
 
 ## Interfaces
 
