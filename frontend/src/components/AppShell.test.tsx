@@ -24,6 +24,19 @@ function shell() {
 }
 
 describe("AppShell", () => {
+  it("[CGNZ95-C-0003] renders the page inside the header, navigation and footer", () => {
+    signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
+    shell();
+    const main = screen.getByRole("main");
+    expect(main.textContent).toContain("Home page");
+    expect(screen.getByRole("banner")).toBeDefined();
+    expect(screen.getByRole("navigation")).toBeDefined();
+    expect(screen.getByRole("contentinfo")).toBeDefined();
+    expect(screen.getByRole("banner").contains(main)).toBe(false);
+    expect(screen.getByRole("contentinfo").contains(main)).toBe(false);
+    expect(screen.getByRole("link", { name: "Home" })).toBeDefined();
+  });
+
   it("offers the provider when there is no session", async () => {
     signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
     shell();
