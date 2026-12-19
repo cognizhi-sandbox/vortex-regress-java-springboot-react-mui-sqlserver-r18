@@ -1,0 +1,24 @@
+sections:
+  - section: Summary
+    from: [openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Context
+    from: [openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Goals
+    from: [openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+    baseline: {exact: 20}
+  - section: Non-goals
+    from: [openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Users
+    from: [openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: User journeys
+    from: [openspec/changes/cgnz95-i-0001-bootstrap-landing-page-and/specs/site-shell/spec.md, openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Capability map
+    from: [openspec/changes/cgnz95-i-0001-bootstrap-landing-page-and/specs/site-shell/spec.md, openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Screens
+    from: [openspec/changes/cgnz95-i-0001-bootstrap-landing-page-and/specs/site-shell/spec.md, openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Constraints and assumptions
+    from: [openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md, openspec/changes/cgnz95-i-0003-review-entries/specs/review-entries/spec.md]
+  - section: Open questions
+    from: [openspec/changes/cgnz95-i-0001-bootstrap-landing-page-and/specs/site-shell/spec.md]
+  - section: Sources
+    from: [openspec/changes/cgnz95-i-0002-record-a-time-entry/specs/record-time-entry/spec.md]
