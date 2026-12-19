@@ -1,11 +1,24 @@
 import type { Server } from "node:http";
+import { connect } from "node:net";
 
 import { expect, test, type Page } from "@playwright/test";
 
 import { startProvider, stopProvider } from "./oidc-stand-in";
 
 let provider: Server;
+/** True while something accepts connections on the port. */
+const portInUse = (port: number) =>
+  new Promise<boolean>((ok) => {
+    const socket = connect(port, "127.0.0.1");
+    socket.once("connect", () => (socket.destroy(), ok(true)));
+    socket.once("error", () => ok(false));
+  });
+
 test.beforeAll(async () => {
+  // The app's issuer is fixed at :9181 and the other capabilities' browser specs bind it in
+  // parallel workers: wait until it is free instead of failing on EADDRINUSE.
+  test.setTimeout(180_000);
+  while (await portInUse(9181)) await new Promise((ok) => setTimeout(ok, 500));
   provider = await startProvider(["Reader"]);
 });
 test.afterAll(async () => {
