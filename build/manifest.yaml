@@ -1,0 +1,98 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/fb20fe20
+capabilities:
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date, with a short note, validated the same way in the browser and on the server, with the note tidied by the database so every save path stores it the same way."
+      solution: "A time-entry form (Date, Hours, Note, Save) for signed-in users, a save API with server-side validation, SQL Server tables for time entries and week locks, a Notification call after each save, and health, a Prometheus counter and one log line per save."
+      userStories:
+        - "As a signed-in user, I want to record the hours I worked on a date with a note, so that my time is on record."
+        - "As a signed-in user, I want invalid hours or a future date rejected, so that my entries are correct."
+        - "As an operator, I want health, a saved-entries metric and a log line per save, so that I can observe the application."
+      acceptanceCriteria:
+        - "Save latency — Save answers quickly: the answer arrives within 1 second at the 95th percentile"
+        - "Health, metric and log — Save is counted and logged: the saved-entries counter at the Prometheus endpoint rises by one and one log line naming only the user id is written"
+        - "Health, metric and log — Health is reported: the health endpoint reports the application's health"
+        - "Sign-in and roles — No token: the server answers 401"
+        - "Sign-in and roles — Role from the claim: a Reader calling an Admin-only operation is refused with 403"
+        - "Stored data — Entry is stored: a row holds the user id, date, hours, tidied note and created time"
+        - "Stored data — Week lock columns: the week lock table has week start, locked by and locked at"
+        - "Entry form — Form is shown: fields labelled Date, Hours and Note and a Save button are shown"
+        - "Entry form — Entry is recorded: the entry is saved when Save is pressed with valid values"
+        - "Entry validation — Hours out of range: the browser form shows an error and sends nothing, and the server answers 400"
+        - "Entry validation — Future date: the entry is rejected by the browser and by the server"
+        - "Entry validation — Boundary accepted: an entry with 24 hours dated today is accepted"
+        - "Note tidying — Note through the application: the stored note is \"worked on report\""
+        - "Note tidying — Note by direct insert: the stored note is \"worked on report\""
+        - "Notification on save — Notification sent: one POST /v1/notifications request is sent to the Notification service"
+        - "Notification failure — Notification down: the entry remains stored, the save succeeds and the failure is logged"
+      outOfScope:
+        - "Reviewing, sorting or charting entries"
+        - "Locking weeks (the lock table exists here; the lock operation belongs to review-entries)"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-78da20a6-3b03ca45-001, IV-78da20a6-3b03ca45-002, IV-78da20a6-633130b3-001, IV-78da20a6-7fb639ea-001, IV-78da20a6-a7f82400-001, IV-78da20a6-a7f82400-002, IV-78da20a6-a7f82400-003, IV-78da20a6-a7f82400-004, IV-78da20a6-f7d7e6c1-001]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 2
+    dependsOn:
+      - record-time-entry
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "Users who record time need to look back at it: their own entries, a chart of total hours per day with public holidays marked, and for an Admin everyone's entries and a way to lock a week."
+      solution: "A review page with a sortable newest-first table and a daily-hours chart fed by a database view, holiday marks from the Holidays service, an Admin-only Everyone's entries control enforced on the server, and an Admin week lock through a stored procedure."
+      userStories:
+        - "As a signed-in user, I want to see my own entries newest first in a sortable table, so that I can review my time."
+        - "As a signed-in user, I want a chart of total hours per day with public holidays marked, so that I can see my workload against holidays."
+        - "As an Admin, I want to switch the table to everyone's entries, so that I can review all time."
+        - "As an Admin, I want to lock a week, so that no entry dated in it can be added or changed."
+      acceptanceCriteria:
+        - "Review page render time — Own entries render in time: the page, table and chart are rendered within 3 seconds"
+        - "Daily hours view — Totals per user: the total for that date is 7 hours"
+        - "Daily hours view — Totals across everyone: the total for that date is the sum over both users"
+        - "Own entries table — Default order: the entries are listed with the latest date first"
+        - "Own entries table — Sorting: the rows are reordered by hours"
+        - "Daily hours chart — Chart shows totals: the chart shows one total per day, as given by the database view"
+        - "Public holiday marks — Holidays marked: the holiday date is marked as a public holiday"
+        - "Chart without holiday marks — Holidays unreachable: the chart shows the daily totals with no holiday marks and no error page"
+        - "Everyone's entries control — Admin switches: the table shows all users' entries"
+        - "Everyone's entries control — Reader not offered: no \"Everyone's entries\" control is shown"
+        - "Server-side entry scope — Reader asks for all: the server refuses the request"
+        - "Server-side entry scope — Admin asks for all: the server returns all users' entries"
+        - "Admin week lock — Admin locks a week: the application calls the stored procedure and the week from Monday to Sunday is locked"
+        - "Admin week lock — Reader tries to lock: the server refuses and no lock is recorded"
+        - "Locked week rejects changes — Add in a locked week: the server rejects it with a message that the week is locked"
+        - "Locked week rejects changes — Change in a locked week: the server rejects the change with a message that the week is locked"
+        - "User country from token — Claim present: the claim's country is used"
+        - "User country from token — Claim absent: the configured default country is used"
+      outOfScope:
+        - "Unlocking a week (there is no unlock in this release)"
+        - "Recording entries (belongs to record-time-entry)"
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-78da20a6-3b03ca45-003, IV-78da20a6-7fb639ea-002, IV-78da20a6-c2579f96-001, IV-78da20a6-c2579f96-002, IV-78da20a6-c2579f96-003, IV-78da20a6-c2579f96-004, IV-78da20a6-c2579f96-005, IV-78da20a6-ecd36074-001, IV-78da20a6-ecd36074-002, IV-78da20a6-ecd36074-003, IV-78da20a6-f7d7e6c1-002]
+      reviewedBy: null
+      reviewedAt: null
