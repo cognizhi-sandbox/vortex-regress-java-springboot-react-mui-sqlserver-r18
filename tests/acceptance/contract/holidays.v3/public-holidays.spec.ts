@@ -27,6 +27,6 @@ test.describe("holidays.v3 GET /api/v3/PublicHolidays/{year}/{countryCode}", () 
 
   test("an unknown country is declared as 404", async ({ request }) => {
     const res = await request.get(`${base}/api/v3/PublicHolidays/2026/ZZ`);
-    expect([200, 404]).toContain(res.status());
+    expect(res.status()).toBe(404);
   });
 });
