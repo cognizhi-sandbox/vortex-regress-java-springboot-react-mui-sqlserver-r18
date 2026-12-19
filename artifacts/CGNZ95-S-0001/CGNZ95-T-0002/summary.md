@@ -16,3 +16,6 @@ Local verify-full: all green (47 Vitest, 6 Playwright, backend tests). Design ch
 PLAN D1/D2 followed. No icon package in the stack, so logo and tabs are text only. Account link kept in the header.
 
 CODE-REVIEW: self-review — sub-agent not run; checked against the ACs and the locked acceptance tests' selectors (one navigation landmark, one link per area in main, empty-frame text).
+
+## Merge-gate return
+CI failed the locked site-shell tests with `EADDRINUSE :::9181`: three capabilities' browser specs bind the same stand-in provider port in parallel workers. Not an app fault (the platform's green run passes C-0001 to C-0004 at the same code). Disputed with `a2a_dispute_test_case` (target test); no app change.
