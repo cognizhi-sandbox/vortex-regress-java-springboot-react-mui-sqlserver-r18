@@ -114,11 +114,16 @@ test("[CGNZ95-C-0004] a page with no data renders the shared empty frame", async
   });
   await openSignedIn(page);
   await openArea(page, "Review entries");
-  await expect(
-    page.getByText(/no (entries|data|results)|nothing to (show|see)|empty/i).first(),
-  ).toBeVisible();
+  const main = page.getByRole("main");
+  // One shared empty frame: a single message in the content area, with no data content beside it.
+  await expect(main.getByText(/^\s*(no (entries|data|results)\b|nothing to (show|see)\b)/i)).toHaveCount(1);
+  await expect(main.getByText(/^\s*(no (entries|data|results)\b|nothing to (show|see)\b)/i)).toBeVisible();
+  // No data table or chart content is shown.
   await expect(page.getByRole("grid")).toHaveCount(0);
   await expect(page.getByRole("table")).toHaveCount(0);
+  await expect(page.getByRole("row")).toHaveCount(0);
+  await expect(main.locator("canvas, svg[class*='MuiCharts'], [class*='MuiChartsSurface'], [class*='MuiBarChart'], [class*='MuiLineChart'], [class*='MuiPieChart']")).toHaveCount(0);
+  await expect(main.getByRole("img")).toHaveCount(0);
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
