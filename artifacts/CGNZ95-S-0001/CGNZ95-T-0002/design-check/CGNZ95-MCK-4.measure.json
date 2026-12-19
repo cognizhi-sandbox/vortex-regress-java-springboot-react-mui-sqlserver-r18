@@ -1,0 +1,180 @@
+{
+  "key": "CGNZ95-MCK-4",
+  "mockup": "artifacts/CGNZ95-S-0001/design/mobile-landing-page-mobile.html",
+  "url": "http://localhost:5180/",
+  "width": 390,
+  "at": "2026-12-19T18:11:30.477Z",
+  "pixelDifference": 0.0889,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "312x30",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 338,6"
+    },
+    {
+      "kind": "missing",
+      "text": "Good morning, Priya",
+      "mockup": "h1 at 16,72"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you worked and review them in one place.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates. Record a time entry",
+      "mockup": "a at 16,158"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "316x21",
+      "built": "130x61"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "37,231",
+      "built": "130,777"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates.",
+      "prop": "position",
+      "mockup": "37,264",
+      "built": "33,205"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "316x21",
+      "built": "130x61"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "37,469",
+      "built": "260,777"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day in a chart that marks public holidays.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day in a chart that marks public holidays.",
+      "prop": "position",
+      "mockup": "37,502",
+      "built": "33,342"
+    },
+    {
+      "kind": "missing",
+      "text": "As an Admin you can also switch to Everyone's entries and lock a week.",
+      "mockup": "span at 76,588"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone's entries",
+      "mockup": "b at 76,606"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "footer at 0,731"
+    },
+    {
+      "kind": "missing",
+      "text": "Record",
+      "mockup": "a at 130,777"
+    },
+    {
+      "kind": "missing",
+      "text": "Review",
+      "mockup": "a at 260,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 310,10"
+    }
+  ]
+}

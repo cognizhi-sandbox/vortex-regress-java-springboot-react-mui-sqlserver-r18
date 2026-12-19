@@ -1,0 +1,121 @@
+{
+  "key": "CGNZ95-MCK-2",
+  "mockup": "artifacts/CGNZ95-S-0001/design/mobile-site-shell-mobile.html",
+  "url": "http://localhost:5180/record",
+  "width": 390,
+  "at": "2026-12-19T18:11:28.996Z",
+  "pixelDifference": 0.0914,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "312x30",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 338,6"
+    },
+    {
+      "kind": "missing",
+      "text": "Page title",
+      "mockup": "h1 at 16,72"
+    },
+    {
+      "kind": "missing",
+      "text": "A one-line description of what this page is for.",
+      "mockup": "p at 16,106"
+    },
+    {
+      "kind": "missing",
+      "text": "Primary action",
+      "mockup": "button at 16,140"
+    },
+    {
+      "kind": "missing",
+      "text": "Content area",
+      "mockup": "div at 33,392"
+    },
+    {
+      "kind": "missing",
+      "text": "Each capability renders its page here, between the top bar and the tab bar.",
+      "mockup": "div at 33,414"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "footer at 0,731"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "color",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "missing",
+      "text": "Record",
+      "mockup": "a at 130,777"
+    },
+    {
+      "kind": "missing",
+      "text": "Review",
+      "mockup": "a at 260,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 130,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Review entries",
+      "built": "a at 260,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 310,10"
+    },
+    {
+      "kind": "extra",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "built": "p at 16,105"
+    },
+    {
+      "kind": "extra",
+      "text": "No entries yet — record your first one",
+      "built": "p at 63,297"
+    }
+  ]
+}

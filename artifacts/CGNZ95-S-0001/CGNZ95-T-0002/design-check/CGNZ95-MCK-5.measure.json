@@ -1,0 +1,108 @@
+{
+  "key": "CGNZ95-MCK-5",
+  "mockup": "artifacts/CGNZ95-S-0001/design/default-empty-state.html",
+  "url": "http://localhost:5180/review",
+  "width": 1440,
+  "at": "2026-12-19T18:11:27.529Z",
+  "pixelDifference": 0.028,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "87x24"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "12,16",
+      "built": "62,24"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1188,17"
+    },
+    {
+      "kind": "missing",
+      "text": "PR Priya Raman",
+      "mockup": "button at 1260,10"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1269,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "span at 1305,19"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "div at 646,362"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries you record show up here, newest first, with a chart of your hours per day.",
+      "mockup": "p at 646,389"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 1237,869"
+    },
+    {
+      "kind": "extra",
+      "text": "T",
+      "built": "p at 32,24"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 1352,14"
+    },
+    {
+      "kind": "extra",
+      "text": "No entries yet — record your first one",
+      "built": "p at 708,287"
+    }
+  ]
+}

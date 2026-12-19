@@ -1,0 +1,155 @@
+{
+  "key": "CGNZ95-MCK-3",
+  "mockup": "artifacts/CGNZ95-S-0001/design/default-landing-page.html",
+  "url": "http://localhost:5180/",
+  "width": 1440,
+  "at": "2026-12-19T18:11:26.013Z",
+  "pixelDifference": 0.0294,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "87x24"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "12,16",
+      "built": "62,24"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1188,17"
+    },
+    {
+      "kind": "missing",
+      "text": "PR Priya Raman",
+      "mockup": "button at 1260,10"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1269,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "span at 1305,19"
+    },
+    {
+      "kind": "missing",
+      "text": "Good morning, Priya",
+      "mockup": "h1 at 272,80"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you worked and review them in one place.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates. Record a time entry",
+      "mockup": "a at 272,158"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates.",
+      "prop": "box",
+      "mockup": "430x42",
+      "built": "526x40"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours from more than 0 up to 24; no future dates.",
+      "prop": "position",
+      "mockup": "293,264",
+      "built": "289,201"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day in a chart that marks public holidays.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day in a chart that marks public holidays.",
+      "prop": "box",
+      "mockup": "430x42",
+      "built": "526x40"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day in a chart that marks public holidays.",
+      "prop": "position",
+      "mockup": "781,264",
+      "built": "865,201"
+    },
+    {
+      "kind": "missing",
+      "text": "As an Admin you can also switch to Everyone's entries and lock a week.",
+      "mockup": "span at 820,329"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone's entries",
+      "mockup": "b at 1025,329"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 1237,869"
+    },
+    {
+      "kind": "extra",
+      "text": "T",
+      "built": "p at 32,24"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 1352,14"
+    }
+  ]
+}

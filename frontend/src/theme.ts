@@ -10,4 +10,7 @@ export const theme = createTheme({
   palette: tokens.palette,
   typography: tokens.typography,
   shape: tokens.shape,
+  components: {
+    MuiButton: { styleOverrides: { root: { textTransform: "none", fontWeight: 600 } } },
+  },
 });

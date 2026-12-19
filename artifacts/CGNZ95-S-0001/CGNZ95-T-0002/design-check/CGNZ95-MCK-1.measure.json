@@ -1,0 +1,149 @@
+{
+  "key": "CGNZ95-MCK-1",
+  "mockup": "artifacts/CGNZ95-S-0001/design/default-site-shell.html",
+  "url": "http://localhost:5180/record",
+  "width": 1440,
+  "at": "2026-12-19T18:11:24.490Z",
+  "pixelDifference": 0.0324,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "87x24"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "12,16",
+      "built": "62,24"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1188,17"
+    },
+    {
+      "kind": "missing",
+      "text": "PR Priya Raman",
+      "mockup": "button at 1260,10"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1269,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "span at 1305,19"
+    },
+    {
+      "kind": "missing",
+      "text": "Page title",
+      "mockup": "h1 at 272,80"
+    },
+    {
+      "kind": "missing",
+      "text": "A one-line description of what this page is for.",
+      "mockup": "p at 272,116"
+    },
+    {
+      "kind": "missing",
+      "text": "Primary action",
+      "mockup": "button at 1288,80"
+    },
+    {
+      "kind": "missing",
+      "text": "Content area",
+      "mockup": "div at 592,399"
+    },
+    {
+      "kind": "missing",
+      "text": "Each capability renders its page here — 24px gutter, inside the shared rail, header and footer.",
+      "mockup": "div at 592,421"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 1237,869"
+    },
+    {
+      "kind": "extra",
+      "text": "T",
+      "built": "p at 32,24"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 1352,14"
+    },
+    {
+      "kind": "extra",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "built": "p at 272,121"
+    },
+    {
+      "kind": "extra",
+      "text": "No entries yet — record your first one",
+      "built": "p at 708,313"
+    }
+  ]
+}

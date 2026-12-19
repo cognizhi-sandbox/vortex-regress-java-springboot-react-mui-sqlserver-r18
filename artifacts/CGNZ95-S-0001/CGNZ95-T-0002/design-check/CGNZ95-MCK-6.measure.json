@@ -1,0 +1,161 @@
+{
+  "key": "CGNZ95-MCK-6",
+  "mockup": "artifacts/CGNZ95-S-0001/design/mobile-empty-state-mobile.html",
+  "url": "http://localhost:5180/review",
+  "width": 390,
+  "at": "2026-12-19T18:11:31.940Z",
+  "pixelDifference": 0.0993,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "312x30",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 338,6"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "22px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "358x30",
+      "built": "130x61"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "16,72",
+      "built": "260,777"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "No time entries yet",
+      "mockup": "div at 49,338"
+    },
+    {
+      "kind": "missing",
+      "text": "Entries you record show up here, newest first, with a chart of your hours per day.",
+      "mockup": "p at 49,365"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "292x44",
+      "built": "130x61"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "49,427",
+      "built": "130,777"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "footer at 0,731"
+    },
+    {
+      "kind": "missing",
+      "text": "Record",
+      "mockup": "a at 130,777"
+    },
+    {
+      "kind": "missing",
+      "text": "Review",
+      "mockup": "a at 260,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 310,10"
+    },
+    {
+      "kind": "extra",
+      "text": "No entries yet — record your first one",
+      "built": "p at 63,291"
+    }
+  ]
+}
