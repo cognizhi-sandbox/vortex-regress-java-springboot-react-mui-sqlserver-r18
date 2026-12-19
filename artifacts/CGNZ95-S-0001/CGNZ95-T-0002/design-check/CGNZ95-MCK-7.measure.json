@@ -1,0 +1,193 @@
+{
+  "key": "CGNZ95-MCK-7",
+  "mockup": "artifacts/CGNZ95-S-0001/design/default-error-state.html",
+  "url": "http://localhost:5180/review",
+  "width": 1440,
+  "at": "2026-12-19T18:14:21.635Z",
+  "pixelDifference": 0.0224,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "87x24"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "12,16",
+      "built": "62,24"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 1188,17"
+    },
+    {
+      "kind": "missing",
+      "text": "PR Priya Raman",
+      "mockup": "button at 1260,10"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 1269,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Priya Raman",
+      "mockup": "span at 1305,19"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "box",
+      "mockup": "1136x18",
+      "built": "1136x24"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "position",
+      "mockup": "272,116",
+      "built": "272,129"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(101, 94, 93)"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "box",
+      "mockup": "388x21",
+      "built": "178x36"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "position",
+      "mockup": "646,345",
+      "built": "322,183"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "mockup": "p at 646,372"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(101, 94, 93)"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(254, 253, 252)"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "115x36",
+      "built": "64x31"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "783,434",
+      "built": "1336,187"
+    },
+    {
+      "kind": "missing",
+      "text": "Request ID 7f3c9a1e-4b2d-4e8a-9c61-0d5f2b8e3a74",
+      "mockup": "div at 646,486"
+    },
+    {
+      "kind": "missing",
+      "text": "7f3c9a1e-4b2d-4e8a-9c61-0d5f2b8e3a74",
+      "mockup": "span at 763,486"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft Entra ID",
+      "mockup": "span at 1237,869"
+    },
+    {
+      "kind": "extra",
+      "text": "T",
+      "built": "p at 32,24"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 1352,14"
+    }
+  ]
+}

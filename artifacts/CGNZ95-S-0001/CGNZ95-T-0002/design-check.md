@@ -35,5 +35,6 @@ Differences left:
 ## CGNZ95-MCK-6 · Empty state mobile (390), 9.9% differ
 Differences left: as MCK-5 and MCK-2.
 
-## CGNZ95-MCK-7 · Error state (1440) and CGNZ95-MCK-8 · Error state mobile (390)
-Not measured: no route in this ticket renders ErrorFrame (a shared component capabilities use when their data fails), so there is no built screen to compare. ErrorFrame is built (message + "Try again", role alert) and unit-tested; the mockup's "Request ID" line is not built. Measure at the first capability that uses it.
+## CGNZ95-MCK-7 · Error state (1440), 2.2% differ, and CGNZ95-MCK-8 · mobile (390)
+No route renders ErrorFrame in this ticket, so it was measured on a temporary, uncommitted /review that rendered it. The frame matches the mockup's structure (title, description, Try again, optional Request ID via `requestId`).
+Differences left: sample user data as in MCK-1; the sample Request ID value (the prop is built, the id comes from the failing response); shell differences as in MCK-1/2.

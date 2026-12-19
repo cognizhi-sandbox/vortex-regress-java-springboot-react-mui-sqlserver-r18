@@ -1,0 +1,202 @@
+{
+  "key": "CGNZ95-MCK-8",
+  "mockup": "artifacts/CGNZ95-S-0001/design/mobile-error-state-mobile.html",
+  "url": "http://localhost:5180/review",
+  "width": 390,
+  "at": "2026-12-19T18:14:23.126Z",
+  "pixelDifference": 0.0953,
+  "pageHeights": {
+    "mockup": 844,
+    "built": 844
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "312x30",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "button at 338,6"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "22px",
+      "built": "12px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "358x30",
+      "built": "130x61"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "16,72",
+      "built": "260,777"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Your time entries, newest first, and your total hours per day.",
+      "prop": "box",
+      "mockup": "358x36",
+      "built": "358x48"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(101, 94, 93)"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "box",
+      "mockup": "292x21",
+      "built": "178x36"
+    },
+    {
+      "kind": "style",
+      "text": "We couldn't load your entries",
+      "prop": "position",
+      "mockup": "49,321",
+      "built": "66,191"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "mockup": "p at 49,348"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(101, 94, 93)"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(254, 253, 252)"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "292x44",
+      "built": "64x31"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "49,410",
+      "built": "302,195"
+    },
+    {
+      "kind": "missing",
+      "text": "Request ID 7f3c9a1e-4b2d-4e8a-9c61-0d5f2b8e3a74",
+      "mockup": "div at 49,470"
+    },
+    {
+      "kind": "missing",
+      "text": "7f3c9a1e-4b2d-4e8a-9c61-0d5f2b8e3a74",
+      "mockup": "span at 118,470"
+    },
+    {
+      "kind": "missing",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "mockup": "footer at 0,731"
+    },
+    {
+      "kind": "missing",
+      "text": "Record",
+      "mockup": "a at 130,777"
+    },
+    {
+      "kind": "missing",
+      "text": "Review",
+      "mockup": "a at 260,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 130,777"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 310,10"
+    }
+  ]
+}
