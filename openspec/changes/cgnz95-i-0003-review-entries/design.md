@@ -26,13 +26,15 @@
 
 ## Rules this capability touches
 
-- ACC-001/ACC-002: sign-in on every API call; roles enforced on the server with `@PreAuthorize`.
-- ACC-003: locking a week writes an audit record (who, what, when) through `week_lock`.
-- API-103: errors are problem details with the request identifier.
-- API-104: the entries list is paged with a maximum page size.
-- API-106/ARC-105/AVL-002: Holidays client timeout, retry and mapping in one place.
-- DATA-102: schema, view and procedure are committed with the code.
-- OBS-xx: failures of Holidays are logged without personal data.
+Guideline version: Guidelines v1.0.0.
+
+- ACC-001, ACC-002, SEC-102: sign-in on every API call; roles enforced on the server with `@PreAuthorize`, and the security configuration denies by default, with only the named public list open.
+- ACC-003, SEC-112: every insert, update and delete on the entries tables, including locking a week through `week_lock`, writes a row of who, what and when to an append-only `audit_log` table. The row is written by a database trigger declared in `db/objects.sql`, so no code path that changes the data can skip it. The acting user's identifier is set on the connection for each transaction and the trigger reads it. The application's database account has insert-through-trigger only: it holds no UPDATE or DELETE right on `audit_log`, and it does not own the schema (SEC-117). A change to `audit_log` is made only by the release step.
+- API-103: errors are problem details (RFC 9457) with the request identifier; no stack trace or internal name reaches the client.
+- API-104, PERF-005, DATA-106: the entries list takes a page number and a page size, with a default of 25 and a maximum of 100. A larger size is refused with a 400 problem details response. The list has a stable order and an index that serves it.
+- API-106, ARC-105, AVL-002: the Holidays client has its timeout (at most 10 s), its retry rule (safe reads only, at most 3 attempts, increasing waits with a random element) and its error mapping in one place, the client for holidays.v3.
+- DATA-102, REC-003: schema, view, procedure and trigger are committed with the code and applied by a release step.
+- OBS-001, OBS-101, OBS-102, OBS-003, OBS-107: failures of Holidays are logged once, with context as identifiers and the request identifier, never personal data, as structured records on standard output.
 
 ## Target design
 
