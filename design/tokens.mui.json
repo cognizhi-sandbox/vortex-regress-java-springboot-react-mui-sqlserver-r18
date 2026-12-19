@@ -1,0 +1,48 @@
+{
+  "$description": "The design tokens the MUI theme is built from (frontend/src/theme.ts). Change the look here; a design system can replace this file.",
+  "palette": {
+    "primary": {
+      "main": "#1E5AA8",
+      "light": "#E8F0FB",
+      "dark": "#163F78",
+      "contrastText": "#ffffff"
+    },
+    "secondary": {
+      "main": "#00796B",
+      "light": "#E0F2F1",
+      "dark": "#004D40",
+      "contrastText": "#ffffff"
+    },
+    "success": {
+      "main": "#2E7D32",
+      "light": "#E8F5E9",
+      "dark": "#1B5E20",
+      "contrastText": "#ffffff"
+    },
+    "info": { "main": "#0277BD", "light": "#E1F5FE", "dark": "#01579B", "contrastText": "#ffffff" },
+    "warning": {
+      "main": "#B26A00",
+      "light": "#FFF4E5",
+      "dark": "#7A4800",
+      "contrastText": "#ffffff"
+    },
+    "error": {
+      "main": "#C62828",
+      "light": "#FDECEA",
+      "dark": "#8E0000",
+      "contrastText": "#ffffff"
+    },
+    "text": { "primary": "#1C2430", "secondary": "#5A6473" },
+    "divider": "#E3E7ED",
+    "background": { "default": "#F6F8FB", "paper": "#ffffff" }
+  },
+  "typography": {
+    "fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "h1": { "fontSize": "2rem", "fontWeight": 600 },
+    "h2": { "fontSize": "1.5rem", "fontWeight": 600 },
+    "body1": { "fontSize": "1rem" },
+    "body2": { "fontSize": "0.875rem" },
+    "button": { "fontWeight": 600 }
+  },
+  "shape": { "borderRadius": 8 }
+}

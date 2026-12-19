@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": ["src/**/*.{ts,tsx}", "!src/**/*.test.{ts,tsx}", "!src/test/**", "!src/main.tsx"],
+  "checkers": [],
+  "tsconfigFile": "stryker-has-no-tsconfig.json",
+  "reporters": ["clear-text", "progress", "json", "html"],
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "htmlReporter": { "fileName": "reports/mutation/mutation.html" },
+  "tempDirName": ".stryker-tmp",
+  "ignorers": ["presentation"],
+  "plugins": ["@stryker-mutator/*", "./stryker-presentation-ignorer.mjs"]
+}

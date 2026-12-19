@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+reports/
+.stryker-tmp/
+test-results/
+playwright-report/
+.vortex-results/
+.vortex-scan/
+vortex-replay/
+*.log
+.env

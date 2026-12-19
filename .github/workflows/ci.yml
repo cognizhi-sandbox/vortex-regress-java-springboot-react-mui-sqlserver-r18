@@ -1,0 +1,277 @@
+# CI for this project, created by Vortex from the Java Spring Boot, React and MUI stack template.
+#
+# Pull requests and pushes to the integration branch and main run it; a push to an agent's
+# ticket branch does not (Vortex reads the run on the ticket's pull request). Each test step
+# writes a JUnit report under .vortex-results/, and the upload step publishes them as
+# `vortex-test-results`, where Vortex reads the official result of each test case.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: ["vortex/**", dev, main]
+  workflow_dispatch:
+
+# A newer push to the same pull request or branch cancels the run it supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    # Pinned: ubuntu-latest moved to Ubuntu 26.04, where Playwright 1.60 cannot install
+    # Chromium. Move this with the Playwright pin.
+    runs-on: ubuntu-24.04
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+          MSSQL_MEMORY_LIMIT_MB: "2048"
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1'"
+          --health-interval 5s --health-retries 30
+    env:
+      MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+      DATABASE_URL: jdbc:sqlserver://127.0.0.1:1433;databaseName=app;encrypt=true;trustServerCertificate=true
+      DATABASE_USER: sa
+      DATABASE_PASSWORD: Ci-${{ github.run_id }}-pw
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create the database
+        run: >-
+          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -C -S localhost
+          -U sa -P "$MSSQL_SA_PASSWORD" -b -Q "CREATE DATABASE app"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.22.3
+      - uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: 25
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Install dependencies
+        # A download is tried up to three times (scripts/retry.sh): a registry or Maven Central can
+        # refuse one request for a moment. The first ./mvnw call also fetches Maven itself.
+        run: >-
+          bash scripts/retry.sh "npm ci" && (cd frontend && bash ../scripts/retry.sh "npm ci") &&
+          (cd backend && bash ../scripts/retry.sh "./mvnw -B -q dependency:go-offline")
+      - name: Versions agree with stack.versions.yaml
+        run: node .vortex/check-versions.mjs
+      - name: Typecheck
+        run: (cd backend && ./mvnw -B -q test-compile) && (cd frontend && npm run typecheck)
+      - name: Lint
+        run: cd frontend && npm run lint
+      - name: Format
+        run: npm run format:check
+      - name: Repository script tests
+        run: npm test
+      # The backend's tests use the SQL Server service, each test context in a schema of its own.
+      - name: Backend tests
+        run: cd backend && ./mvnw -B test
+      - name: Frontend tests
+        run: cd frontend && npx vitest run --reporter=default --reporter=junit --outputFile.junit=../.vortex-results/frontend.xml
+      - name: Collect the backend's reports
+        if: ${{ !cancelled() }}
+        run: mkdir -p .vortex-results && cp backend/target/surefire-reports/TEST-*.xml .vortex-results/ || true
+      - name: Build
+        run: (cd backend && ./mvnw -B -q package -DskipTests) && (cd frontend && npm run build)
+      # The system packages come from the Ubuntu mirror; when it is unreachable the install
+      # hangs. The image already has Chromium's libraries, so the browser is installed alone.
+      - name: Install Playwright's Chromium
+        run: timeout 300 npx playwright install --with-deps chromium || bash scripts/retry.sh "npx playwright install chromium"
+      - name: E2E tests
+        run: npm run test:e2e -- --reporter=list,junit
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: .vortex-results/e2e.xml
+      # The locked acceptance suite is red until Build makes it pass, so these steps do not fail
+      # the job. Remove continue-on-error once the suite is green.
+      - name: Acceptance tests
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm run test:acceptance
+        env:
+          ACCEPTANCE_JUNIT: .vortex-results/acceptance/junit.xml
+      - name: Acceptance browser tests
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm run test:acceptance:e2e
+        env:
+          ACCEPTANCE_JUNIT: .vortex-results/acceptance/e2e-junit.xml
+      - name: Upload test results for Vortex
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vortex-test-results
+          path: .vortex-results/*.xml
+          # The reports live in a hidden directory, which upload-artifact skips by default.
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Upload acceptance results for Vortex
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vortex-test-results-acceptance
+          path: .vortex-results/acceptance/
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  # Replays a ticket's [tdd:red] and [tdd:green] commits on its pull request into a sprint
+  # branch; Vortex's merge gate reads the vortex-tdd-replay artifact.
+  tdd-verify:
+    if: github.event_name == 'pull_request' && startsWith(github.base_ref, 'vortex/sprint/')
+    runs-on: ubuntu-24.04
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+          MSSQL_MEMORY_LIMIT_MB: "2048"
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1'"
+          --health-interval 5s --health-retries 30
+    env:
+      MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+      DATABASE_URL: jdbc:sqlserver://127.0.0.1:1433;databaseName=app;encrypt=true;trustServerCertificate=true
+      DATABASE_USER: sa
+      DATABASE_PASSWORD: Ci-${{ github.run_id }}-pw
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Create the database
+        run: >-
+          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -C -S localhost
+          -U sa -P "$MSSQL_SA_PASSWORD" -b -Q "CREATE DATABASE app"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.22.3
+      - uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: 25
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - run: bash scripts/retry.sh "npm ci" && (cd frontend && bash ../scripts/retry.sh "npm ci")
+      - run: cd backend && bash ../scripts/retry.sh "./mvnw -B -q dependency:go-offline"
+      - run: timeout 300 npx playwright install --with-deps chromium || bash scripts/retry.sh "npx playwright install chromium"
+      - run: sh .vortex/tdd-verify.sh "${{ github.base_ref }}" "bash scripts/test-evidence.sh" ".vortex-results/junit.xml"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vortex-tdd-replay
+          path: vortex-replay/
+
+  # Proving tests: measure the built jar and report each value to Vortex, which owns the targets
+  # (the Architecture and requirements module). Never gating: the job is allowed to fail, so a
+  # slow or broken measurement leaves the run green and reads as "not met" or "no evidence".
+  proving:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+          MSSQL_MEMORY_LIMIT_MB: "2048"
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1'"
+          --health-interval 5s --health-retries 30
+    env:
+      MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+      DATABASE_URL: jdbc:sqlserver://127.0.0.1:1433;databaseName=app;encrypt=true;trustServerCertificate=true
+      DATABASE_USER: sa
+      DATABASE_PASSWORD: Ci-${{ github.run_id }}-pw
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.22.3
+      - uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: 25
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Create the database
+        run: >-
+          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -C -S localhost
+          -U sa -P "$MSSQL_SA_PASSWORD" -b -Q "CREATE DATABASE app"
+      - name: Install dependencies
+        run: bash scripts/retry.sh "npm ci"
+      - name: Fetch Maven and the backend's dependencies
+        run: cd backend && bash ../scripts/retry.sh "./mvnw -B -q dependency:go-offline"
+      - name: Build the jar
+        run: cd backend && ./mvnw -B -q package -DskipTests
+      # Ready when health answers: the product may remove or secure any API path, health stays public.
+      - name: Start the built jar
+        run: |
+          java -jar backend/target/*.jar --spring.profiles.active=throwaway > proving-server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8080/actuator/health > /dev/null && exit 0; sleep 1; done
+          cat proving-server.log; exit 1
+      - name: Proving tests
+        run: npm run test:proving -- --reporter=list,junit
+        env:
+          PROVING_BASE_URL: http://127.0.0.1:8080
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: .vortex-results/proving.xml
+      - name: Upload proving results for Vortex
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vortex-test-results-proving
+          path: .vortex-results/proving.xml
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  # The production image builds and serves its page. It is never pushed: publishing is your
+  # release process.
+  docker-build:
+    runs-on: ubuntu-24.04
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+          MSSQL_MEMORY_LIMIT_MB: "2048"
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $MSSQL_SA_PASSWORD -Q 'SELECT 1'"
+          --health-interval 5s --health-retries 30
+    env:
+      MSSQL_SA_PASSWORD: Ci-${{ github.run_id }}-pw
+      DATABASE_URL: jdbc:sqlserver://127.0.0.1:1433;databaseName=app;encrypt=true;trustServerCertificate=true
+      DATABASE_USER: sa
+      DATABASE_PASSWORD: Ci-${{ github.run_id }}-pw
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build -t app:ci .
+      - name: Create the database
+        run: >-
+          docker exec ${{ job.services.mssql.id }} /opt/mssql-tools18/bin/sqlcmd -C -S localhost
+          -U sa -P "$MSSQL_SA_PASSWORD" -b -Q "CREATE DATABASE app"
+      - name: The image serves its own page
+        # The page's script must come back as JavaScript. A client-route mapping that also matched
+        # /assets/... once answered it with index.html: the page was blank in the image only,
+        # since the dev server serves the scripts itself.
+        run: |
+          docker run -d --name app --network host -e SPRING_PROFILES_ACTIVE=throwaway \
+            -e DATABASE_URL -e DATABASE_USER -e DATABASE_PASSWORD app:ci
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:8080/ > /dev/null && break; sleep 2; done
+          page=$(curl -sf http://127.0.0.1:8080/) || { docker logs app; exit 1; }
+          script=$(printf '%s' "$page" | grep -oE 'src="/[^"]+\.js"' | head -1 | cut -d'"' -f2)
+          [ -n "$script" ] || { echo "the page names no script"; exit 1; }
+          type=$(curl -s -o /dev/null -w '%{content_type}' "http://127.0.0.1:8080${script}")
+          case "$type" in
+            *javascript*) echo "${script} is served as ${type}" ;;
+            *) echo "${script} is served as ${type}, not JavaScript"; exit 1 ;;
+          esac

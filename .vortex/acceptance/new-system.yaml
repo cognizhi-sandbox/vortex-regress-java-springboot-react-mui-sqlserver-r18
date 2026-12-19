@@ -1,0 +1,4 @@
+# How the acceptance suite reaches the application (Vortex setup step new-system-binding).
+baseUrl: http://localhost:5181
+start: BACKEND_PORT=8181 FRONTEND_PORT=5181 bash scripts/start.sh
+ready: /

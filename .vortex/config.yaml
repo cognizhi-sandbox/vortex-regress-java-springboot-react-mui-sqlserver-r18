@@ -1,0 +1,207 @@
+# Vortex project configuration.
+#
+# Two things live here, and both feed an agent's composed prompt directly.
+
+# This project has CONSOLIDATED its agent instructions: AGENTS.md is the single authored manual,
+# and CLAUDE.md / GEMINI.md are symlinks to it.
+instructions:
+  source: AGENTS.md
+
+# Project command contract (tier 2): how THIS project installs, builds, tests and validates
+# itself. Two services: the Spring Boot backend in backend/ (Maven, through its wrapper) and the
+# Vite, React and MUI frontend in frontend/ (npm). A slot here is the whole project; one service's
+# command is the `commands.extra` entry `<service>:<slot>`, run from the service's folder. The
+# resolved table reaches every agent's prompt under `## Project commands`.
+commands:
+  install:
+    command: >-
+      bash scripts/retry.sh "npm ci" && (cd frontend && bash ../scripts/retry.sh "npm ci") &&
+      (cd backend && bash ../scripts/retry.sh "./mvnw -B -q dependency:go-offline")
+    notes: >-
+      The root's test tools (Playwright, Vitest, Prettier), the frontend's packages and the
+      backend's Maven dependencies. Use `npm ci`, never `npm install`, unless you are changing a
+      dependency on purpose. Each download is tried up to three times (scripts/retry.sh); never
+      wrap a test or a build in it.
+  build:
+    command: (cd backend && ./mvnw -B -q package -DskipTests) && (cd frontend && npm run build)
+    notes: The backend's jar in backend/target/ and the frontend's files in frontend/dist/.
+  start:
+    command: npm start
+    notes: >-
+      scripts/start.sh: the backend on :8080 on a throwaway database, then the Vite dev server on
+      :5173, which sends /api to the backend. Open :5173. The end-to-end tests use :8180/:5180 and
+      the acceptance suite :8181/:5181, so they never collide with it.
+  check-types:
+    command: (cd backend && ./mvnw -B -q test-compile) && (cd frontend && npm run typecheck)
+    notes: The Java compiler over the backend and its tests, and TypeScript 7 over the frontend.
+  check-lint:
+    command: cd frontend && npm run lint
+    notes: >-
+      Oxlint with type-aware rules (oxlint-tsgolint), warnings fail. The backend has no linter;
+      the Java compiler is its check.
+  check-format:
+    command: npm run format:check
+    notes: Prettier over the frontend and the root's files; `npm run format` fixes them. Java is not formatted by a tool.
+  check-versions:
+    command: node .vortex/check-versions.mjs
+    notes: >-
+      stack.versions.yaml is the one place versions are declared; this fails when backend/pom.xml,
+      a package.json, a lockfile, the Dockerfile, Compose or a CI file disagrees, and when a
+      dependency pins a version it does not list. It reads Spring Boot's BOMs from the local Maven
+      repository, so run install first. Change a version there and in what follows from it, in one
+      change.
+  package:
+    command: docker build -t vortex-regress-java-springboot-react-mui-sqlserver-r18 .
+    notes: >-
+      The production image: the jar, serving the built frontend. Needs Docker, which an agent
+      workspace does not have: CI's docker-build job runs it. Never try to run it in a workspace.
+  test-unit:
+    command: (cd backend && ./mvnw -B -q test) && (cd frontend && npm test) && npm test
+    notes: >-
+      The backend's JUnit tests (unit, @WebMvcTest, and the whole application on a throwaway
+      database), the frontend's Vitest tests (jsdom), and the root's tests of its own scripts.
+  test-contract:
+    command: npx playwright test -c playwright.contract.config.ts --pass-with-no-tests
+    notes: >-
+      The contract tests: the API specs under tests/contract/<interface key>/ and
+      tests/acceptance/contract/<interface key>/, which the Test Author writes. Vortex runs it at
+      the merge gate and Sprint QA with VORTEX_STUB_URL_<KEY> for each interface the product calls
+      (a stub that checks every request against the contract) and VORTEX_CONTRACT_BASE_URL for one
+      it provides. Without those addresses each spec is skipped. No browser and no web server.
+  test-e2e:
+    command: npm run test:e2e
+    notes: >-
+      Playwright against the whole application, started by scripts/start.sh on :8180/:5180. Do NOT
+      retry or try to install a browser when Chromium is missing.
+  test-mutation:
+    command: >-
+      (cd backend && ./mvnw -B -q test-compile org.pitest:pitest-maven:mutationCoverage) &&
+      (cd frontend && npx stryker run)
+    notes: >-
+      PIT on the backend (report backend/target/pit-reports/mutations.xml) and Stryker on the
+      frontend (frontend/reports/mutation/mutation.json). Slow by nature. Vortex runs each one on
+      its own as `backend:test-mutation` and `frontend:test-mutation`.
+  test-smoke:
+    command: npx playwright test e2e/home.spec.ts
+    notes: One spec file, the home page and one API read through the whole application.
+  verify:
+    command: >-
+      node .vortex/check-versions.mjs &&
+      (cd backend && ./mvnw -B -q test) && (cd frontend && npm run typecheck && npm run lint && npm test) &&
+      npm run format:check && npm test
+    notes: >-
+      The browser-free core gate: versions, the backend's tests (which compile it), types, lint,
+      format and the unit tests.
+  verify-full:
+    command: >-
+      node .vortex/check-versions.mjs &&
+      (cd backend && ./mvnw -B -q test) && (cd frontend && npm run typecheck && npm run lint && npm test) &&
+      npm run format:check && npm test && npm run test:e2e
+    notes: >-
+      `verify` plus the end-to-end tests. Prefer this: every environment this template targets
+      (agent workspace containers, CI, local development) ships a Chromium.
+  test-perf:
+    command: npm run test:proving
+    notes: >-
+      Proving tests (tests/proving/*.proving.spec.ts, Playwright's request fixture, no browser):
+      each measures the BUILT jar named by PROVING_BASE_URL (default http://127.0.0.1:8080) and
+      reports the value to Vortex as JUnit properties (nfr_key, nfr_value, nfr_unit). Vortex owns
+      the targets: a proving test never asserts one. CI runs it in the non-gating `proving` job.
+  extra:
+    backend:install:
+      command: bash ../scripts/retry.sh "./mvnw -B -q dependency:go-offline"
+      description: The backend's Maven dependencies.
+    backend:build:
+      command: ./mvnw -B -q package -DskipTests
+      description: The backend's jar.
+    backend:test-unit:
+      command: ./mvnw -B -q test
+      description: The backend's JUnit tests.
+    backend:test-mutation:
+      command: ./mvnw -B -q test-compile org.pitest:pitest-maven:mutationCoverage
+      description: PIT; Vortex reads target/pit-reports/mutations.xml.
+    frontend:install:
+      command: bash ../scripts/retry.sh "npm ci"
+      description: The frontend's packages.
+    frontend:build:
+      command: npm run build
+      description: The frontend's files in dist/.
+    frontend:check-types:
+      command: npm run typecheck
+      description: TypeScript 7 over the frontend.
+    frontend:check-lint:
+      command: npm run lint
+      description: Oxlint, type-aware.
+    frontend:test-unit:
+      command: npm test
+      description: The frontend's Vitest tests.
+    frontend:test-mutation:
+      command: npx stryker run
+      description: Stryker; Vortex reads reports/mutation/mutation.json.
+    regenerate-schema:
+      command: cd backend && REGENERATE_SCHEMA=1 ./mvnw -B -q test -Dtest=SchemaTest
+      description: >-
+        Rewrite backend/src/main/resources/db/schema.sql from the entities. Run it after changing
+        an entity, and commit the file with the change.
+
+# Spec-driven development (OpenSpec). `openspec/` ships with the template, on the platform's
+# `vortex` schema.
+specDriven:
+  enabled: true
+
+# Which CI job runs each command slot. A requirement proved by `command:<slot>` reads that job's
+# result in the official CI run at a commit (the Architecture and requirements module). A slot
+# with no entry reads "no evidence"; Vortex never guesses a job from a command string.
+ci:
+  slotJobs:
+    install: build-and-test
+    check-versions: build-and-test
+    check-types: build-and-test
+    check-lint: build-and-test
+    check-format: build-and-test
+    test-unit: build-and-test
+    build: build-and-test
+    test-e2e: build-and-test
+    package: docker-build
+    test-perf: proving
+
+# Test traceability: the platform runs this command for a ticket's red and green runs and reads
+# the one JUnit report it writes. Surefire, Vitest and Playwright each write their own report;
+# the script merges them.
+testEvidence:
+  command: bash scripts/test-evidence.sh
+  junitPath: .vortex-results/junit.xml
+  testGlobs:
+    [
+      "backend/src/test/java/**/*Test.java",
+      "frontend/src/**/*.test.ts",
+      "frontend/src/**/*.test.tsx",
+      "e2e/**/*.spec.ts",
+    ]
+  configFiles:
+    [
+      "backend/pom.xml",
+      "frontend/vite.config.ts",
+      "frontend/stryker.config.json",
+      "playwright.config.ts",
+      "playwright.acceptance.config.ts",
+      "vitest.config.ts",
+    ]
+  redScaffoldGlobs: ["backend/src/main/resources/db/**"]
+  timeoutSeconds: 1200
+  # How a ticket's locked acceptance tests run at green ({files} is replaced by the files).
+  acceptance:
+    suites:
+      - kind: unit
+        command: ACCEPTANCE_JUNIT=.vortex-results/acceptance/junit.xml npm run test:acceptance -- {files}
+        junitPath: .vortex-results/acceptance/junit.xml
+        testGlobs: ["tests/acceptance/**/api/**/*.spec.ts"]
+      - kind: browser
+        command: ACCEPTANCE_JUNIT=.vortex-results/acceptance/e2e-junit.xml npm run test:acceptance:e2e -- {files}
+        junitPath: .vortex-results/acceptance/e2e-junit.xml
+        testGlobs: ["tests/acceptance/**/e2e/**/*.spec.ts"]
+  # The CI job that runs each level officially (.github/workflows/ci.yml).
+  ciJobs:
+    unit: build-and-test
+    integration: build-and-test
+    e2e: build-and-test

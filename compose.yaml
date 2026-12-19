@@ -1,0 +1,51 @@
+# The production image on a laptop, with a SQL Server of its own:
+#   ACCEPT_EULA=Y MSSQL_SA_PASSWORD=<choose one> docker compose up --build
+# then open http://localhost:8080. ACCEPT_EULA=Y accepts the SQL Server licence; the password
+# needs upper and lower case letters, a digit and a symbol, and 8 characters or more. SQL Server
+# runs on x86-64 only: on an Apple silicon Mac, turn on Docker Desktop's "Use Rosetta for
+# x86_64/amd64 emulation". The application runs its throwaway profile here: Hibernate creates the
+# tables in a schema of its own at every start, so nothing is kept between starts. A kept
+# database is created from backend/src/main/resources/db/schema.sql instead (README.md).
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA:?set ACCEPT_EULA=Y to accept the SQL Server licence}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q ''SELECT 1''',
+        ]
+      interval: 5s
+      retries: 30
+  # Creates the application's database once SQL Server answers.
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+    platform: linux/amd64
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    entrypoint:
+      [
+        "/bin/bash",
+        "-c",
+        '/opt/mssql-tools18/bin/sqlcmd -C -S db -U sa -P "$$MSSQL_SA_PASSWORD" -b -Q "IF DB_ID(''app'') IS NULL CREATE DATABASE app"',
+      ]
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    image: vortex-regress-java-springboot-react-mui-sqlserver-r18
+    ports: ["8080:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: throwaway
+      DATABASE_URL: jdbc:sqlserver://db:1433;databaseName=app;encrypt=true;trustServerCertificate=true
+      DATABASE_USER: sa
+      DATABASE_PASSWORD: ${MSSQL_SA_PASSWORD}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
