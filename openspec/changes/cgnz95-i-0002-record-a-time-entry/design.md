@@ -1,10 +1,25 @@
 ## Components
 
-- Backend (Spring Boot): `TimeEntryController` (`POST /api/entries`, `@PreAuthorize("hasAnyRole('Admin','Reader')")`) takes a request record validated with Bean Validation (`@DecimalMin(value="0", inclusive=false)`, `@DecimalMax("24")`, `@PastOrPresent` on the date), calls `TimeEntryService`, and answers an `EntryView` record. Errors are RFC 9457 problem details.
-- `TimeEntryService` saves through the Spring Data repository, increments a Micrometer `Counter` (`time_entries_saved`, shown at `/actuator/prometheus`), writes one log line (user id only), then calls `NotificationClient`.
-- `NotificationClient`: one Spring `RestClient` client, address from `VORTEX_INTERFACE_URL_NOTIFICATION_V1`, with timeouts, and `POST /v1/notifications`. Any exception is caught and logged; the saved entry stays (the call is after commit, never inside the save transaction).
-- Frontend: a React page wrapped in `RequireSignIn`, with React Hook Form and a Zod schema using the same rules, MUI fields labelled Date, Hours, Note and a Save button; it posts through `apiFetch()` with TanStack Query.
-- Health: Actuator `/actuator/health` (liveness and readiness).
+- Request id: a `RequestIdFilter` is the first servlet filter. It takes `X-Request-Id` from the request or generates a UUID, puts it in the SLF4J MDC as `request_id` (so every JSON log line carries it), adds it to the response header, and `NotificationClient` forwards it as `X-Request-Id` on every outgoing call. Every problem details response carries it as a `requestId` property.
+- Backend (Spring Boot): `TimeEntryController` (`POST /api/entries`, `@PreAuthorize("hasAnyRole('Admin','Reader')")`) takes a request record validated with Bean Validation (`@DecimalMin(value="0", inclusive=false)`, `@DecimalMax("24")`, `@PastOrPresent` on the date, `@Size(max=500)` on Note) and a required `Idempotency-Key` header (`@Size(min=1, max=64)`), calls `TimeEntryService`, and answers an `EntryView` record. Request bodies over 1 MB are refused (`server.tomcat.max-swallow-size` and `spring.servlet.multipart.max-request-size` set to 1MB, and a filter that answers 413 problem details for a larger `Content-Length`). Errors are RFC 9457 problem details with the request id, and no stack trace or internal name.
+- Idempotency: `time_entry` has columns `idempotency_key varchar(64) not null` and `note varchar(500)`, with a unique constraint on (`user_id`, `idempotency_key`). `TimeEntryService` first looks up the pair; if a row exists it returns that stored entry with 200 and saves nothing. A concurrent duplicate that hits the unique constraint is caught in the service, which then reads and returns the stored entry. A first save answers 201. The frontend generates one key per form submission and reuses it on retry.
+- `TimeEntryService` saves through the Spring Data repository in one transaction, increments a Micrometer `Counter` (`time_entries_saved`, shown at `/actuator/prometheus`), writes one log line (user id only, with the request id from the MDC), then, after commit, calls `NotificationClient`.
+- Audit: an AFTER INSERT, UPDATE, DELETE trigger on `time_entry` in `db/objects.sql` writes a row to `time_entry_audit` (user id, action, entry id, time) in the same transaction as the change, so no code path can skip it. The application's database account has INSERT-only rights on `time_entry_audit` (no UPDATE or DELETE), and the service also logs each audit event to standard output, the platform log stream. Any later update or delete of `time_entry` is audited the same way.
+- `NotificationClient`: one Spring `RestClient` client, address from `VORTEX_INTERFACE_URL_NOTIFICATION_V1`, `POST /v1/notifications`. Its connect timeout (2 s), read timeout (5 s) and error mapping are set only in this class. It makes no retries, because `POST /v1/notifications` is not idempotent. The call is after commit, never inside the save transaction. An exception is logged once with its context (request id, status, no personal data) and mapped to "notification not sent"; the saved entry stays and the response is unaffected.
+- Frontend: a React page wrapped in `RequireSignIn`, with React Hook Form and a Zod schema using the same rules (including Note at most 500 characters), MUI fields labelled Date, Hours, Note and a Save button; it posts through `apiFetch()` with TanStack Query, sending the `Idempotency-Key` header.
+- Health: Actuator exposes `/actuator/health/liveness` and `/actuator/health/readiness`. Readiness includes the SQL Server connection (`db` indicator). Notification is not in readiness because the entry is saved without it; this capability does not call Holidays.
+
+Rules this capability touches (guideline version 1.0.0, the version this project is pinned to):
+- OBS-101, OBS-001, API-103: the `RequestIdFilter` above carries the id into logs, outgoing calls and errors.
+- OBS-103, AVL-004: liveness and readiness endpoints, readiness checks SQL Server.
+- API-105, AVL-006: `Idempotency-Key` stored with the entry, repeat returns the stored result.
+- ACC-003, SEC-112: trigger-written audit row in the same transaction, insert-only account, copy to the log stream.
+- ACC-001, ACC-002, SEC-102: `@PreAuthorize` on the endpoint, and the page is wrapped in `RequireSignIn`.
+- API-106, ARC-105, AVL-002: timeouts and the no-retry rule are set in `NotificationClient` only.
+- DATA-112, DATA-110: the notification call is after commit; a lost notification is logged, not retried.
+- OBS-107, OBS-003: the notification error is logged once and mapped, not swallowed.
+- SEC-004, SEC-104, PERF-006: Bean Validation on all fields and the 1 MB body limit.
+- GOV-102: this list.
 
 ## Data
 
